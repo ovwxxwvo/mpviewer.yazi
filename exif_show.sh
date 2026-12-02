@@ -20,7 +20,9 @@ jpg|png|gif|bmp|tif|tiff )
     -e 's/^make /07 | &/Ig' \
     -e 's/^camera model /08 | &/Ig' \
     |grep -E "^00 |^01 |^02 |^03 |^04 |^05 |^06 |^07 |^08 " \
-    |sort -n |awk -F"[|:]" '{printf "%-20s:%-20s \n", $2,$3 }'
+    |sort -n \
+    |awk -F"[|:]" '/00 \| /{print $3;print ("--------------------------------------------------");next}{printf "%-20s:%-20s \n", $2,$3 }'
+    # |awk -F"[|:]" '{printf "%-20s:%-20s \n", $2,$3 }'
   # exit 0
   ;;
 
@@ -36,7 +38,9 @@ mp3|m4a|aac|ogg|wav|flac )
     -e 's/^artist /07 | &/Ig' \
     -e 's/^title /08 | &/Ig' \
     |grep -E "^00 |^01 |^02 |^03 |^04 |^05 |^06 |^07 |^08 " \
-    |sort -n |awk -F"[|:]" '{printf "%-20s:%-20s \n", $2,$3 }'
+    |sort -n \
+    |awk -F"[|:]" '/00 \| /{print $3;print ("--------------------------------------------------");next}{printf "%-20s:%-20s \n", $2,$3 }'
+    # |awk -F"[|:]" '{printf "%-20s:%-20s \n", $2,$3 }'
   # exit 0
   ;;
 
@@ -52,7 +56,9 @@ mp4|m4v|mkv|flv|avi|webm )
     -e 's/^video codec /07 | &/Ig' \
     -e 's/^audio codec /08 | &/Ig' \
     |grep -E "^00 |^01 |^02 |^03 |^04 |^05 |^06 |^07 |^08 " \
-    |sort -n |awk -F"[|:]" '{printf "%-20s:%-20s \n", $2,$3 }'
+    |sort -n \
+    |awk -F"[|:]" '/00 \| /{print $3;print ("--------------------------------------------------");next}{printf "%-20s:%-20s \n", $2,$3 }'
+    # |awk -F"[|:]" '{printf "%-20s:%-20s \n", $2,$3 }'
   # exit 0
   ;;
 
